@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     }
 
     const completion = await client.chat.completions.create({
-      model: "openrouter/free",
+      model: process.env.OPENROUTER_MODEL || "openrouter/free",
       messages: [
         {
           role: "system",
